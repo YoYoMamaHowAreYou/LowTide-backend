@@ -1,0 +1,205 @@
+/* ============ GLOBAL VARIABLES ============ */
+:root {
+  --bg1: #a8edea;
+  --bg2: #fbc2eb;
+  --accent: #219ebc;
+  --accent2: #ffafcc;
+  --card-bg: rgba(255, 255, 255, 0.75);
+  --border-light: rgba(255, 255, 255, 0.3);
+  --text-dark: #023047;
+  --btn-gradient: linear-gradient(135deg, #f6d365, #fda085);
+  --poll-gradient: linear-gradient(135deg, #89f7fe, #66a6ff);
+}
+
+/* ============ BODY ============ */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Comic Neue', 'Shadows Into Light', cursive, sans-serif;
+  background: linear-gradient(135deg, var(--bg1), var(--bg2));
+  background-size: 400% 400%;
+  animation: gradientShift 20s ease infinite;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  color: var(--text-dark);
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ============ LAYOUT ============ */
+.app-wrapper {
+  width: 100%;
+  max-width: 900px;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: 25px;
+  padding: 25px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+  backdrop-filter: blur(12px);
+  margin-bottom: 25px;
+  animation: popIn 0.4s ease;
+}
+
+.glassy {
+  background: rgba(255,255,255,0.65);
+  border: 1px solid var(--border-light);
+  backdrop-filter: blur(10px);
+}
+
+/* ============ HEADINGS ============ */
+h1.title {
+  font-size: 2.4rem;
+  text-align: center;
+  margin: 0;
+  color: var(--text-dark);
+}
+
+.subtitle {
+  text-align: center;
+  margin-bottom: 20px;
+  color: rgba(2,48,71,0.7);
+}
+
+h2, h3 {
+  text-align: center;
+  margin: 10px 0 15px 0;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+/* ============ INPUTS ============ */
+input[type="text"], textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 16px;
+  border: 2px dashed var(--accent2);
+  font-family: inherit;
+  background: rgba(255,255,255,0.9);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+  transition: all 0.25s ease;
+  font-size: 1em;
+}
+
+input:focus, textarea:focus {
+  border-color: var(--accent);
+  outline: none;
+  box-shadow: 0 0 12px rgba(33,158,188,0.4);
+}
+
+/* ============ BUTTONS ============ */
+button {
+  background: var(--btn-gradient);
+  color: #fff;
+  border: none;
+  padding: 12px;
+  border-radius: 16px;
+  cursor: pointer;
+  font-size: 1em;
+  font-weight: bold;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+button:hover {
+  transform: scale(1.05) translateY(-2px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+}
+
+/* ============ CHAT MESSAGES ============ */
+#messages {
+  width: 100%;
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 10px;
+  background: rgba(255,255,255,0.9);
+  border-radius: 16px;
+  border: 2px dashed var(--accent2);
+  font-family: monospace;
+  font-size: 0.95em;
+  color: var(--text-dark);
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.message {
+  padding: 8px 10px;
+  background: #e0f7fa;
+  border-radius: 12px;
+  margin: 6px 0;
+  box-shadow: 2px 2px 0 #8ecae6;
+  max-width: 90%;
+  word-wrap: break-word;
+}
+
+/* ============ POLLS ============ */
+.poll-card {
+  background: rgba(255,255,255,0.9);
+  border-radius: 16px;
+  box-shadow: 2px 2px 0 #8ecae6;
+  margin-bottom: 10px;
+  padding: 10px;
+}
+
+.poll-btn {
+  margin: 5px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--poll-gradient);
+  color: #fff;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.poll-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* ============ MOD CONTROLS ============ */
+.mod-controls {
+  display: none;
+  background: rgba(255,220,230,0.8);
+  border-radius: 12px;
+  padding: 10px;
+  margin-top: 10px;
+}
+
+/* ============ ANIMATIONS ============ */
+@keyframes popIn {
+  0% { opacity: 0; transform: scale(0.95); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.fade-in {
+  animation: popIn 0.5s ease forwards;
+}
+
+/* ============ SMALL TEXTS ============ */
+.small {
+  text-align: center;
+  color: rgba(2,48,71,0.7);
+  font-size: 0.9em;
+}
+
+/* SCROLLBAR (for chat) */
+#messages::-webkit-scrollbar {
+  width: 8px;
+}
+#messages::-webkit-scrollbar-thumb {
+  background: var(--accent2);
+  border-radius: 10px;
+}
+#messages::-webkit-scrollbar-track {
+  background: rgba(255,255,255,0.5);
+}

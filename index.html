@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Low Tide 🌴</title>
+
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Socket + TensorFlow -->
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/toxicity"></script>
+  <script defer src="script.js"></script>
+
+  <!-- Optional: Favicon -->
+  <link rel="icon" href="https://em-content.zobj.net/source/twitter/354/palm-tree_1f334.png">
+</head>
+<body>
+
+  <div class="app-wrapper">
+
+    <!-- LOGIN CARD -->
+    <div id="login-card" class="card fade-in">
+      <h1 class="title">🌴 Low Tide</h1>
+      <p class="subtitle">Where good vibes drift ashore.</p>
+      <input id="username" placeholder="Enter your username">
+      <button onclick="login()">Join Chat</button>
+    </div>
+
+    <!-- MAIN APP -->
+    <div id="main-container" class="fade-in" style="display:none;">
+      
+      <!-- CHAT -->
+      <div id="chat-container" class="card glassy">
+        <h2>Lo-Fi Tide Chat</h2>
+        <div id="messages"></div>
+        <textarea id="message-input" rows="2" placeholder="Write your message..."></textarea>
+        <div class="chat-buttons">
+          <button onclick="sendMessage()">Send</button>
+          <button onclick="logout()">Leave</button>
+        </div>
+        <div id="mod-controls" class="mod-controls">
+          <h3>Moderator Controls 🛠️</h3>
+          <button onclick="banUser()">Ban User</button>
+        </div>
+      </div>
+
+      <!-- POLLS -->
+      <div id="poll-section" class="card glassy">
+        <h2>Polls 🗳️</h2>
+        <div id="pollContainer"></div>
+        <div class="poll-create">
+          <input type="text" id="pollQuestion" placeholder="Poll question" />
+          <input type="text" id="pollOptions" placeholder="Options, comma-separated" />
+          <button onclick="createPoll()">Create Poll</button>
+        </div>
+      </div>
+
+      <!-- MESSAGE IN A BOTTLE -->
+      <div id="bottle-section" class="card glassy">
+        <h2>Message in a Bottle 🌊</h2>
+        <p class="small">Send an anonymous note to another wanderer once a day.</p>
+        <input type="text" id="bottleInput" placeholder="Your anonymous message..." />
+        <button id="sendBottleBtn" onclick="sendBottle()">Send a Bottle</button>
+        <h3>Received Bottles</h3>
+        <ul id="bottleList"></ul>
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+</html>
